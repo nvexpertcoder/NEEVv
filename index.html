@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* Soft Pink */
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 600px;
+        }
+
+        h1 {
+            color: #c2185b;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+            z-index: 1000;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .success-msg {
+            display: none;
+            font-size: 2rem;
+            color: #c2185b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-content">
+        <div class="gif-container">
+            <img id="display-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpNUMo/giphy.gif" alt="Cute Bear">
+        </div>
+
+        <h1 id="question">Will you be my Valentine? 💖</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="handleYes()">Yes</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        const prompts = [
+            "Are you sure?",
+            "Pookie please...",
+            "Don't do this to me :(",
+            "I will be very sad...",
+            "I'm gonna cry...",
+            "Last chance! 😭"
+        ];
+
+        const gifs = [
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/vFKqnCdLPNOKc/giphy.gif", // Sad/Begging
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHYwdmZpZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/OPU6wUKARA8QE/giphy.gif", // Crying
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXozZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/26ufcVAp3AiJJsrIs/giphy.gif"  // More drama
+        ];
+
+        let promptIndex = 0;
+        let yesSize = 1;
+
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const displayGif = document.getElementById('display-gif');
+
+            // Change No button text
+            noBtn.innerText = prompts[promptIndex];
+            promptIndex = (promptIndex + 1) % prompts.length;
+
+            // Change GIF to something sadder
+            displayGif.src = gifs[Math.floor(Math.random() * gifs.length)];
+
+            // Make Yes button grow
+            yesSize += 0.4;
+            yesBtn.style.transform = `scale(${yesSize})`;
+            
+            // Move the No button slightly to make it feel more "interactive"
+            const x = Math.random() * 20 - 10;
+            const y = Math.random() * 20 - 10;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function handleYes() {
+            const container = document.getElementById('main-content');
+            container.innerHTML = `
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXN6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6ZzB6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lH4ADRtAYnGsLe/giphy.gif" style="width:300px;">
+                <h1 style="font-size: 3rem;">Knew you would say yes! 🥳</h1>
+                <p style="font-size: 1.5rem; color: #c2185b;">You just made me the happiest person! ❤️</p>
+            `;
+            document.body.style.backgroundColor = "#ffc1e3";
+        }
+    </script>
+</body>
+</html>
